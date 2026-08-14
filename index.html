@@ -1,0 +1,3758 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghorer Bazar - Safe, Healthy & Organic Food</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@100..800&display=swap" rel="stylesheet">
+    <!-- Google Fonts (Hind Siliguri & Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Reset & Variables */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --primary-light: #ffedd5;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-body: #f9fafb;
+            --bg-white: #ffffff;
+            --bg-dark: #111827;
+        }
+
+        body {
+            font-family: "Anek Bangla", sans-serif !important;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding-bottom: 64px;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        /* Container Limit */
+      .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Header */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: var(--bg-white);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px; /* প্যাডিং কমানো হলো */
+    flex-wrap: nowrap;
+    gap: 8px; /* গ্যাপ কমিয়ে দেওয়া হলো */
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-img {
+    height: 45px; 
+    width: auto;   
+    display: block;
+}
+
+.mobile-menu-btn {
+    color: #374151;
+    font-size: 20px;
+}
+
+.mobile-menu-btn:hover {
+    color: var(--primary);
+}
+
+@media (min-width: 768px) {
+    .mobile-menu-btn {
+        display: none;
+    }
+}
+
+/* Navigation */
+nav.desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 20px; /* গ্যাপ একটু কমিয়ে দেওয়া হলো যাতে সহজে ধরে যায় */
+    font-weight: 500;
+    color: #374151;
+    white-space: nowrap; /* নেভবারের লেখা এক লাইনে রাখবে */
+}
+
+@media (min-width: 768px) {
+    nav.desktop-nav {
+        display: flex;
+    }
+}
+
+nav.desktop-nav a {
+    white-space: nowrap; /* কোনো মেনু আইটেম ভাঙবে না */
+}
+
+nav.desktop-nav a:hover {
+    color: var(--primary);
+    transition: color 0.2s;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-btn {
+    display: flex;
+    align-items: center;
+    color: #374151;
+    font-weight: 500;
+    padding: 8px 0;
+    font-size: 15px; /* ফন্ট সাইজ সামান্য এডজাস্ট করা হলো */
+    white-space: nowrap;
+}
+
+.dropdown-btn:hover {
+    color: var(--primary);
+}
+
+.dropdown-btn i {
+    font-size: 12px;
+    margin-left: 4px;
+    transition: transform 0.2s;
+}
+
+.dropdown:hover .dropdown-btn i {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 192px;
+    background-color: var(--bg-white);
+    border: 1px solid #f3f4f6;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    padding: 8px 0;
+    display: none;
+    z-index: 50;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #374151;
+    transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #fff7ed;
+    color: var(--primary);
+}
+
+.dropdown-item i {
+    color: #f97316;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+/* Header Actions (Search, Phone, Cart) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #374151;
+    font-size: 18px;
+}
+
+.header-actions button {
+    color: #374151;
+    transition: color 0.2s;
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.header-actions button:hover {
+    color: var(--primary);
+}
+
+.cart-icon-btn {
+    position: relative;
+}
+
+        .badge-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #f97316;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Mobile Side Menu */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            transition: opacity 0.3s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 288px;
+            height: 100%;
+            background-color: var(--bg-white);
+            z-index: 50;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            overflow-y: auto;
+        }
+
+        .side-menu.active {
+            transform: translateX(0);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+
+        .menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .menu-nav a {
+            padding: 8px 0;
+            border-bottom: 1px solid #f9fafb;
+            color: #374151;
+        }
+
+        .accordion-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0; /* প্যাডিং বাড়ানো হয়েছে টাচ করার সুবিধার জন্য */
+    color: #1f2937;
+    font-size: 16px; /* লেখা বড় করা হলো */
+    text-align: left;
+    font-weight: 500;
+    background: none;
+    border: none;
+    font-family: 'Anek Bangla', sans-serif;
+}
+
+        /* Accordion Animation */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .accordion-content.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+
+        .accordion-inner {
+            overflow: hidden;
+        }
+
+        .accordion-list {
+            margin-top: 4px;
+            padding: 8px 0 8px 12px;
+            font-size: 14px;
+            background-color: rgba(249, 250, 251, 0.8);
+            border-radius: 12px;
+            border-left: 4px solid #f97316;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+       .accordion-list a {
+    display: flex;
+    align-items: center;
+    padding: 10px 8px; /* ক্লিক এরিয়া বাড়ানো হলো */
+    border: none;
+    border-radius: 8px;
+    font-size: 13px; /* ভেতরের টেক্সট সাইজ বাড়ানো হলো */
+    color: #374151;
+    font-family: 'Anek Bangla', sans-serif;
+}
+
+        .accordion-list a:hover {
+            background-color: #fff7ed;
+            color: var(--primary);
+        }
+
+        /* আইকন এবং টেক্সটের মাঝে গ্যাপ ঠিক রাখা */
+.accordion-list i {
+    color: #f97316;
+    margin-right: 12px;
+    width: 20px; /* আইকন এরিয়া ফিক্স করা হলো যাতে টেক্সটগুলো সোজা থাকে */
+    text-align: center;
+}
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+
+        /* Hero Banner */
+        .hero-section {
+            padding: 16px 0 24px 0;
+        }
+
+        .hero-card {
+            background: linear-gradient(to right, #fbbf24, #facc15);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .hero-card {
+                padding: 40px;
+                flex-direction: row;
+            }
+        }
+
+        .hero-text {
+            z-index: 10;
+            max-width: 512px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .hero-text {
+                text-align: left;
+                margin-bottom: 0;
+            }
+        }
+
+        .hero-badge {
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #9a3412;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #111827;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 36px;
+            }
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            display: inline-block;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .hero-graphic {
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-circle {
+            width: 192px;
+            height: 192px;
+            background-color: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @media (min-width: 640px) {
+            .hero-circle {
+                width: 256px;
+                height: 256px;
+            }
+        }
+
+        .hero-circle i {
+            color: #c2410c;
+            font-size: 70px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-circle i {
+                font-size: 96px;
+            }
+        }
+
+        /* Floating Cart Widget */
+        .floating-cart {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 30;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @media (min-width: 640px) {
+            .floating-cart {
+                display: flex;
+            }
+        }
+
+        .floating-cart-btn {
+            background-color: #f97316;
+            color: white;
+            padding: 12px;
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+        }
+
+        .floating-cart-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .floating-cart-total {
+            background-color: white;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        /* Products Grid */
+        .products-section {
+           padding: 32px 0;
+           scroll-margin-top: 80px; 
+        }
+
+        .products-section1 {
+           padding: 32px 0;
+           scroll-margin-top: 80px; 
+        }
+
+          .products-section2 {
+           padding: 32px 0;
+           scroll-margin-top: 80px; 
+        }
+
+          .products-section3 {
+           padding: 32px 0;
+           scroll-margin-top: 80px; 
+        }
+
+          .products-section4 {
+           padding: 32px 0;
+           scroll-margin-top: 80px; 
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .section-title {
+                font-size: 24px;
+            }
+        }
+
+       .product-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* মোবাইল স্ক্রিনে ১ কলাম অর্থাৎ উপর-নিচ থাকবে */
+    gap: 20px; /* কার্ডগুলোর মাঝের দূরত্ব */
+    padding: 0 12px;
+}
+
+      @media (min-width: 740px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* ট্যাবলেটে ২টি করে কার্ড পাশাপাশি দেখাবে */
+    }
+}
+
+        @media (min-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+         @media (min-width: 1080px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* --- কার্ড লেআউট --- */
+.product-card {
+    background-color: white;
+    border: 1px solid #f3f4f6;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative; /* এটি হোভার ইফেক্টের জন্য জরুরি */
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* --- ডিটেইলস সেকশন --- */
+.product-details {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-img-box {
+    width: 100%;
+    height: 200px; /* মোবাইল ভিউর জন্য হাইড বাড়িয়ে ২০০ পিক্সেল বা আপনার পছন্দমতো দেওয়া হলো (আগে ১২৮px ছিল) */
+    background-color: #f9fafb;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+/* বড় স্ক্রিনের জন্য একটু বাড়িয়ে দিতে পারেন চাইলে */
+@media (min-width: 640px) {
+    .product-img-box {
+        height: 220px; 
+    }
+}
+
+.product-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.product-card:hover .product-img-box img {
+    transform: scale(1.05);
+}
+
+/* --- টেক্সট স্টাইল --- */
+.product-tag {
+    font-size: 13px;
+    color: darkgreen;
+    font-weight: 600;
+    background-color: #fff7ed;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.product-title {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 15px;
+    text-align: left;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (min-width: 640px) {
+    .product-title {
+        font-size: 14px;
+    }
+}
+
+.product-price {
+    margin-top: 8px;
+    text-align: left;
+}
+
+.current-price {
+    color: black;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.product-weight{
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.old-price {
+    font-size: 13px;
+    color: red;
+    text-decoration: line-through;
+    margin-left: 4px;
+}
+
+/* --- হোভার ইফেক্ট (নতুন) --- */
+.product-hover-info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.98); /* কিছুটা অস্বচ্ছ সাদা */
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10;
+    border-radius: 16px;
+}
+
+.product-card:hover .product-hover-info {
+    opacity: 1;
+    visibility: visible;
+}
+
+.product-hover-info h4 {
+    margin-top: 0;
+    font-size: 14px;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+.product-hover-info ul {
+    padding-left: 18px;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* --- বাটন স্টাইল --- */
+.add-to-cart-btn {
+    width: 100%;
+    background-color: #f97316;
+    color: white;
+    padding: 8px 0;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    cursor: pointer;
+    border: none;
+    
+    /* বাটনটি সবসময় উপরে রাখার জন্য এই ২ লাইন যোগ করুন */
+    position: relative;
+    z-index: 20; 
+}
+
+@media (min-width: 640px) {
+    .add-to-cart-btn {
+        font-size: 14px;
+        padding: 10px 0; /* ডেস্কটপে একটু প্যাডিং বাড়িয়ে দেওয়া ভালো */
+    }
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-dark);
+            color: #d1d5db;
+            padding: 40px 16px 24px 16px;
+            margin-top: 48px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+
+        .footer-logo {
+    height: 55px;      /* আপনার লোগোর উচ্চতা অনুযায়ী মান ঠিক করুন */
+    width: auto;       /* লোগোর অনুপাত ঠিক রাখবে */
+    display: block;
+}
+
+.footer-brand a {
+    display: inline-block;
+}
+
+        .footer-text {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .footer-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .footer-contact p {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+        }
+
+        .footer-contact i {
+            margin-right: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            font-size: 20px;
+        }
+
+        .social-links a {
+            color: #9ca3af;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #1f2937;
+            margin-top: 32px;
+            padding-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* Fixed Mobile Bottom Bar */
+        .mobile-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #006315;
+            color: white;
+            z-index: 40;
+            border-top: 8px solid #006315;
+            box-shadow: 0 -4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        @media (min-width: 768px) {
+            .mobile-bottom-bar {
+                display: none;
+            }
+        }
+
+        .mobile-bottom-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 4px;
+            text-align: center;
+        }
+
+        .mobile-bottom-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            width: 20%;
+        }
+
+        .mobile-bottom-item i {
+            font-size: 18px;
+        }
+
+        .mobile-bottom-item span {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .cart-modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 50;
+    display: flex;
+    justify-content: flex-end;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cart-modal.open {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Cart Drawer Content (Right to Left Slide Animation) */
+.cart-drawer-content {
+    background-color: white;
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: -10px 0 15px -3px rgba(0, 0, 0, 0.1);
+    
+    /* স্লাইড অ্যানিমেশনের জন্য কোড */
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-modal.open .cart-drawer-content {
+    transform: translateX(0);
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 16px;
+}
+
+.cart-items-container {
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    max-height: 40vh;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f9fafb;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #e5e7eb;
+}
+
+.cart-form {
+    margin-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
+}
+
+.cart-form.hidden {
+    display: none;
+}
+
+.cart-form input, .cart-form textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    outline: none;
+    font-family: inherit;
+}
+
+.cart-form input:focus, .cart-form textarea:focus {
+    border-color: #f97316;
+}
+
+.cart-footer {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.btn-confirm {
+    width: 100%;
+    background-color: #00772c; /* হোয়াটসঅ্যাপের অফিশিয়াল সবুজ কালার */
+    color: white;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s ease; /* হোভারের স্মুথ অ্যানিমেশনের জন্য */
+}
+
+/* মাউস নিলে যে চমৎকার ইফেক্ট বা হোভার হবে */
+.btn-confirm:hover {
+    background-color: #008332;
+    box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+    transform: translateY(-2px); /* হালকা একটু ওপরের দিকে ভেসে উঠবে */
+}
+
+.btn-confirm:active {
+    transform: translateY(0);
+}
+
+.about-section-wrapper {
+    background-color: #f9fafb;
+    overflow-x: hidden;
+    padding-top: 20px;
+    scroll-margin-top: 50px;
+}
+
+.about-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 1. Banner */
+.about-banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1200');
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    text-align: center;
+    padding: 40px 16px;
+    margin-bottom: 32px;
+    border-radius: 12px;
+}
+
+.about-banner h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.about-banner p {
+    font-size: 14px;
+    color: #e5e7eb;
+}
+
+/* 2. Story Section */
+.about-story {
+    margin-bottom: 40px;
+}
+
+.about-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 22px;
+    color: #1f2937;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.about-text p {
+    color: #4b5563;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+.about-img img {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+
+/* 3. Values Section */
+.about-values {
+    background-color: #ffffff;
+    padding: 36px 0;
+    border-top: 1px solid #f3f4f6;
+    border-bottom: 1px solid #f3f4f6;
+    margin-bottom: 40px;
+}
+
+.about-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: #1f2937;
+}
+
+.about-card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.about-card {
+    background-color: #f9fafb;
+    padding: 24px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.about-icon {
+    width: 54px;
+    height: 54px;
+    background-color: #ffedd5;
+    color: #ea580c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 16px auto;
+}
+
+.about-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1f2937;
+}
+
+.about-card p {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* 4. Location Section */
+.about-location {
+    margin-bottom: 40px;
+}
+
+.about-location-box {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.about-contact-details {
+    padding: 24px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 50px; /* গোল কোনা */
+    padding: 3px 10px;
+    margin: 0 15px;
+    width: 100%;
+    max-width: 300px;
+    transition: all 0.3s ease; /* স্মুথ ট্রানজিশন */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* হালকা ছায়া */
+}
+
+.search-container:focus-within {
+    border-color: #db5101; /* ফোকাস করলে বর্ডার কালার পরিবর্তন */
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.2);
+}
+
+#product-search, #product-search::placeholder {
+    font-family: "Anek Bangla", sans-serif !important;
+}
+
+.search-container input {
+    border: none;
+    background: transparent;
+    font-family: Anek bangla;
+    padding: 5px 10px;
+    width: 100%;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #6b7280;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.search-btn:hover {
+    color: #f59e0b; /* মাউস নিলে আইকন কালার পরিবর্তন */
+}
+
+.about-contact-details h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.about-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.about-contact-item i {
+    color: #ea580c;
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+.about-contact-item h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 2px;
+}
+
+.about-contact-item p {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.about-map-wrapper {
+    width: 100%;
+    height: 260px;
+}
+
+.about-map {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Responsive Media Queries (Desktop) */
+@media (min-width: 768px) {
+    .about-banner {
+        padding: 60px 16px;
+        margin-bottom: 48px;
+    }
+    .about-banner h1 {
+        font-size: 36px;
+    }
+    .about-banner p {
+        font-size: 16px;
+    }
+    .about-grid-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+    .about-text h2 {
+        font-size: 26px;
+    }
+    .about-card-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+    .about-location-box {
+        grid-template-columns: 1fr 1.2fr;
+    }
+    .about-contact-details {
+        padding: 36px;
+    }
+    .about-map-wrapper {
+        height: 100%;
+        min-height: 320px;
+    }
+}
+
+/* Back to Top Button Styling */
+.back-to-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background-color: rgb(173, 0, 0); /* আপনার থিম কালার */
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 9999 !important; /* সবার উপরে রাখার জন্য */
+    display: none; /* ডিফল্ট হাইড */
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.back-to-top-btn:hover{
+    background-color: rgb(128, 0, 0);
+    transform: scale(1.1);
+}
+
+/* মোবাইল রেসপন্সিভ - নতুন পজিশন */
+@media (max-width: 767px) {
+    .back-to-top-btn {
+        bottom: 100px !important; /* মেনুর উপরে তোলার জন্য এখানে পিক্সেল বাড়ানো হয়েছে */
+        right: 15px !important;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+.search-container {
+    display: none; 
+}
+
+/* মোবাইল সার্চ আইকন বাটন স্টাইল */
+#search-icon-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #1f2937;
+    cursor: pointer;
+    padding: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ডেস্কটপ ভিউর জন্য মিডিয়া কোয়েরি (স্ক্রিন বড় হলে মেইন সার্চ বক্স দেখাবে আর মোবাইল আইকন লুকিয়ে যাবে) */
+@media (min-width: 950px) {
+    .search-container {
+        display: flex; 
+    }
+    #search-icon-btn {
+        display: none; 
+    }
+}
+
+/* ২. Search Popup / Modal Styles */
+.search-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 80px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.search-popup-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.search-popup-content {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 500px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.search-popup-overlay.active .search-popup-content {
+    transform: translateY(0);
+}
+
+.search-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.search-popup-header h3 {
+    font-size: 16px;
+    color: #1f2937;
+    font-weight: 600;
+    margin: 0;
+}
+
+.search-close-icon {
+    font-size: 18px;
+    color: #4b5563;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* পপআপের ভেতরের সার্চ ইনপুট বক্সের ডিজাইন */
+.search-container-popup {
+    display: flex;
+    align-items: center;
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 50px;
+    padding: 5px 15px;
+    width: 100%;
+}
+
+.search-container-popup input {
+    border: none;
+    background: transparent;
+    padding: 8px;
+    width: 100%;
+    outline: none;
+    font-size: 14px;
+    font-family: "Anek Bangla", sans-serif;
+}
+
+/* মোবাইল ভিউতে ওপরের কার্ট বাটন লুকিয়ে রাখা */
+.header-actions .cart-icon-btn {
+    display: none;
+}
+
+/* বড় স্ক্রিন বা ডেস্কটপে কার্ট বাটনটি আবার দেখা যাবে */
+@media (min-width: 768px) {
+    .header-actions .cart-icon-btn {
+        display: inline-flex; /* অথবা আপনার প্রজেক্টে যেমন ডিসপ্লে ছিল (যেমন: flex বা block) */
+        align-items: center;
+        justify-content: center;
+    }
+}
+    </style>
+</head>
+<body>
+
+ <header>
+    <div class="container header-content">
+        
+        <!-- Left: Mobile Toggle & Logo -->
+        <div class="logo-area">
+            <button onclick="toggleMobileSideMenu()" class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <a href="#" class="brand-logo">
+                <img src="nur.png" alt="Ghorer Bazar" class="brand-img">
+            </a>
+        </div>
+
+        <!-- Middle: Desktop Navigation -->
+        <nav class="desktop-nav">
+            <a href="#">হোম</a>
+            
+            <!-- Dropdown -->
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    <span>খাবার পণ্য</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                
+                <div class="dropdown-menu">
+                    <a href="#products2" class="dropdown-item">
+                        <i class="fa-solid fa-bowl-rice" style="color: #613700; width: 20px; margin-right: 10px;"></i> চাল
+                    </a>
+                    <a href="#products3" class="dropdown-item">
+                        <i class="fa-solid fa-seedling" style="color: #30aa00; width: 20px; margin-right: 10px;"></i> ডাল
+                    </a>
+                    <a href="#products4" class="dropdown-item">
+                        <i class="fa-solid fa-bottle-droplet" style="color: olive; width: 20px; margin-right: 10px;"></i> তেল
+                    </a>
+                    <a href="#products" class="dropdown-item">
+                        <i class="fa-solid fa-jar" style="color: rgb(156, 135, 16); width: 20px; margin-right: 10px;"></i> মধু
+                    </a>
+                    <a href="#products1" class="dropdown-item">
+                        <i class="fa-solid fa-jar-wheat" style="color: #ad8606; width: 20px; margin-right: 10px;"></i> ঘি
+                    </a>
+                    <a href="#products5" class="dropdown-item">
+                       <i class="fa-solid fa-utensils" style="color: #532300; width: 20px; margin-right: 10px;"></i> খেজুর
+                    </a>
+                    <a href="#products6" class="dropdown-item">
+                       <i class="fa-solid fa-bowl-rice" style="color: #000000; width: 20px; margin-right: 10px;"></i> চিড়ে
+                    </a>
+                    <a href="#products7" class="dropdown-item">
+                      <i class="fa-solid fa-bowl-food" style="color: #000000; width: 20px; margin-right: 10px;"></i> সেমাই
+                    </a>
+                    <a href="#products8" class="dropdown-item">
+                       <i class="fa-solid fa-plate-wheat" style="color: #d18f00; width: 20px; margin-right: 10px;"></i> কিসমিস
+                    </a>
+                     <a href="#products9" class="dropdown-item">
+                      <i class="fa-solid fa-lemon" style="color: #000000; width: 20px; margin-right: 10px;"></i> বাদাম
+                    </a>
+                </div>
+            </div>
+
+            <a href="#products10" onclick="resetSearchFilter()">মসলা</a>
+            <a href="#products2" onclick="resetSearchFilter()">পণ্যসমূহ</a>
+            <a href="#about">আমাদের সম্পর্কে</a>
+        </nav>
+
+        <!-- Desktop Search Container (মোবাইলে এটি CSS দিয়ে লুকানো থাকবে) -->
+        <div class="search-container">
+            <input type="text" id="product-search" placeholder="পণ্য খুঁজুন..." onkeyup="filterProducts()">
+            <button class="search-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <!-- Right: Action Icons -->
+        <div class="header-actions">
+            <!-- মোবাইল সার্চ আইকন (মোবাইলে শুধু এটি দেখাবে) -->
+            <button id="search-icon-btn" class="search-trigger-btn" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <a href="tel:+8801332561231" class="phone-icon-btn" title="Call Us">
+                <i class="fa-solid fa-phone"></i>
+            </a>
+            
+            <button onclick="toggleCart()" class="cart-icon-btn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count-top" class="badge-count">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+
+<div id="search-modal" class="search-popup-overlay">
+    <div class="search-popup-content">
+        <div class="search-popup-header">
+            <h3>পণ্য খুঁজুন</h3>
+            <button id="search-close-btn" class="search-close-icon"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="search-popup-body">
+            <div class="search-container-popup">
+                <input type="text" id="popup-product-search" placeholder="পণ্যের নাম বা ট্যাগ দিয়ে খুঁজুন..." onkeyup="filterProducts()">
+                <button class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Mobile Side Drawer Overlay -->
+    <div id="side-menu-overlay" onclick="toggleMobileSideMenu()" class="drawer-overlay"></div>
+
+    <!-- Mobile Side Drawer Content -->
+    <div id="side-menu" class="side-menu">
+        <div>
+            <div class="menu-header">
+                <h3 style="font-weight:700; font-size:18px;">মেনু</h3>
+                <button onclick="toggleMobileSideMenu()" style="color:#6b7280; font-size:20px;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <nav class="menu-nav">
+                <a href="#" onclick="toggleMobileSideMenu()">হোম</a>
+                
+                <!-- Mobile Category Accordion -->
+                <div style="border-bottom: 1px solid #f9fafb; padding: 4px 0;">
+                    <button onclick="toggleMobileCategory()" class="accordion-btn">
+                        <span>খাবার পণ্য</span>
+                        <i id="mobile-cat-icon" class="fa-solid fa-chevron-down" style="font-size:12px; transition: transform 0.3s;"></i>
+                    </button>
+                    
+                    <div id="mobile-cat-dropdown" class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="accordion-list">
+                          <a href="#products2" class="dropdown-item">
+                        <i class="fa-solid fa-bowl-rice" style="color: #613700; width: 20px; margin-right: 10px;"></i> চাল
+                    </a>
+                    <a href="#products3" class="dropdown-item">
+                        <i class="fa-solid fa-seedling" style="color: #30aa00; width: 20px; margin-right: 10px;"></i> ডাল
+                    </a>
+                    <a href="#products4" class="dropdown-item">
+                        <i class="fa-solid fa-bottle-droplet" style="color: olive; width: 20px; margin-right: 10px;"></i> তেল
+                    </a>
+                    <a href="#products" class="dropdown-item">
+                        <i class="fa-solid fa-jar" style="color: rgb(156, 135, 16); width: 20px; margin-right: 10px;"></i> মধু
+                    </a>
+                    <a href="#products1" class="dropdown-item">
+                        <i class="fa-solid fa-jar-wheat" style="color: #ad8606; width: 20px; margin-right: 10px;"></i> ঘি
+                    </a>
+                    <a href="#products5" class="dropdown-item">
+                       <i class="fa-solid fa-utensils" style="color: #532300; width: 20px; margin-right: 10px;"></i> খেজুর
+                    </a>
+                    <a href="#products6" class="dropdown-item">
+                       <i class="fa-solid fa-bowl-rice" style="color: #000000; width: 20px; margin-right: 10px;"></i> চিড়ে
+                    </a>
+                    <a href="#products7" class="dropdown-item">
+                      <i class="fa-solid fa-bowl-food" style="color: #000000; width: 20px; margin-right: 10px;"></i> সেমাই
+                    </a>
+                    <a href="#products8" class="dropdown-item">
+                       <i class="fa-solid fa-plate-wheat" style="color: #d18f00; width: 20px; margin-right: 10px;"></i> কিসমিস
+                    </a>
+                     <a href="#products9" class="dropdown-item">
+                      <i class="fa-solid fa-lemon" style="color: #000000; width: 20px; margin-right: 10px;"></i> বাদাম
+                    </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#products10" onclick="resetSearchFilter(); toggleMobileSideMenu();">মসলা</a>
+                <a href="#products2" onclick="resetSearchFilter(); toggleMobileSideMenu();">পণ্যসমূহ</a>
+                <a href="#about" onclick="toggleMobileSideMenu()">আমাদের সম্পর্কে</a>
+            </nav>
+        </div>
+        
+        <div style="border-top:1px solid #e5e7eb; padding-top:16px; font-size:12px; color:#6b7280; text-align:center;">
+            &copy; 2026 Ghorer Bazar. All rights reserved.
+        </div>
+    </div>
+
+    <!-- Main Hero Banner Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-card">
+                <div class="hero-text">
+                    <span class="hero-badge">১০০% প্রাকৃতিক ও খাঁটি</span>
+                    <h1 class="hero-title">সরাসরি প্রকৃতি থেকে আপনার ঘরে আজই অর্ডার করুন</h1>
+                    <a href="#products2" class="btn-primary">অর্ডার করুন</a>
+                </div>
+                <div class="hero-graphic">
+                    <div class="hero-circle">
+                        <i class="fa-solid fa-jar"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Right Cart Widget -->
+    <div class="floating-cart">
+        <button onclick="toggleCart()" class="floating-cart-btn">
+            <i class="fa-solid fa-basket-shopping" style="font-size:20px; margin-bottom:4px;"></i>
+            <span id="floating-cart-count" style="font-size:12px; font-weight:700;">0 Items</span>
+            <span id="floating-cart-total" class="floating-cart-total">৳ 0</span>
+        </button>
+    </div>
+
+
+    <section id="products2" class="products-section2 product-section-box">
+        <div class="container">
+            <h2 class="section-title">চাল আইটেম</h2>
+
+ <div class="product-grid">
+
+    <!-- ১. মিনিকেট চাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="miniket.jpg" alt="মিনিকেট চাল">
+            </div>
+            <span class="product-tag">চাল</span>
+            <h3 class="product-title">মিনিকেট চাল</h3>
+            <span class="product-weight">১ কেজি (Miniket Rice)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৯০</span>
+                <span class="old-price">৳ ১০০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>দানার আকৃতি: চিকন ও লম্বা</li>
+                <li>রান্নার পর ঝরঝরে ও নরম</li>
+                <li>সহজে হজমযোগ্য</li>
+                <li>প্রতিদিনের রান্নার জন্য সেরা</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('মিনিকেট চাল - ১ কেজি', 90)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ২. নাজিরশাইল চাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="najirshail.jpg" alt="নাজিরশাইল চাল">
+            </div>
+            <span class="product-tag">চাল</span>
+            <h3 class="product-title">নাজিরশাইল চাল</h3>
+            <span class="product-weight">১ কেজি (Nazirshail Rice)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১০০</span>
+                <span class="old-price">৳ ১১০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>ঐতিহ্যবাহী প্রিমিয়াম চাল</li>
+                <li>সুস্বাদু ও নরম ভাত</li>
+                <li>দীর্ঘস্থায়ী শক্তির উৎস</li>
+                <li>সমান ও লম্বা দানা</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('নাজিরশাইল চাল - ১ কেজি', 100)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৩. পোলাওয়ের চাল (চিনিগুড়া) -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="polao.jpg" alt="পোলাওয়ের চাল">
+            </div>
+            <span class="product-tag">চাল</span>
+            <h3 class="product-title">পোলাওয়ের চাল (চিনিগুড়া)</h3>
+            <span class="product-weight">১ কেজি (Polao Rice)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ২১০</span>
+                <span class="old-price">৳ ২৩0</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>প্রাকৃতিক সুবাসযুক্ত</li>
+                <li>পোলাও, বিরিয়ানি ও পায়েসের জন্য সেরা</li>
+                <li>ছোট ও সুস্বাদু দানা</li>
+                <li>দ্রুত সিদ্ধ হয়</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('পোলাওয়ের চাল (চিনিগুড়া) - ১ কেজি', 210)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৪. বাসমতি চাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="basmoti.jpg" alt="বাসমতি চাল">
+            </div>
+            <span class="product-tag">চাল</span>
+            <h3 class="product-title">বাসমতি চাল</h3>
+            <span class="product-weight">১ কেজি (Basmati Rice)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৪৫০</span>
+                <span class="old-price">৳ ৪৮০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>অতিরিক্ত লম্বা দানা</li>
+                <li>বিশেষ সুবাস ও শাহী স্বাদ</li>
+                <li>কম গ্লাইসেমিক ইনডেক্স</li>
+                <li>কাচ্চি বিরিয়ানির জন্য উপযুক্ত</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('বাসমতি চাল - ১ কেজি', 450)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৫. জিরাশাইল চাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="jirashail.jpg" alt="জিরাশাইল চাল">
+            </div>
+            <span class="product-tag">চাল</span>
+            <h3 class="product-title">জিরাশাইল চাল</h3>
+            <span class="product-weight">১ কেজি (Zirashail Rice)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৯০</span>
+                <span class="old-price">৳ ১০০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>জিরার দানার মতো সরু</li>
+                <li>হালকা ও মনোরম সুবাস</li>
+                <li>দ্রুত সেদ্ধ হয়</li>
+                <li>অত্যন্ত নরম ও হালকা ভাত</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('জিরাশাইল চাল - ১ কেজি', 90)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৭. আতপ চাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="atop.jpg" alt="আতপ চাল">
+            </div>
+            <span class="product-tag">চাল</span>
+            <h3 class="product-title">আতপ চাল</h3>
+            <span class="product-weight">১ কেজি (Atop Rice)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৮০</span>
+                <span class="old-price">৳ ৯০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>ধান সেদ্ধ না করে প্রস্তুত</li>
+                <li>পিঠা, পায়েস ও জর্দার জন্য সেরা</li>
+                <li>আঠাঝরা নরম বৈশিষ্ট্য</li>
+                <li>প্রাকৃতিক পুষ্টিগুণ সমৃদ্ধ</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('আতপ চাল - ১ কেজি', 80)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৮. লাল চাল / ব্রাউন রাইস -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="lal.jpg" alt="লাল চাল">
+            </div>
+            <span class="product-tag">চাল</span>
+            <h3 class="product-title">লাল চাল (ব্রাউন রাইস)</h3>
+            <span class="product-weight">১ কেজি (Red / Brown Rice)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১২০</span>
+                <span class="old-price">৳ ১৪০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>উচ্চ পুষ্টিগুণ ও ফাইবারসমৃদ্ধ</li>
+                <li>ওজন ও রক্তে শর্করা নিয়ন্ত্রণে সহায়ক</li>
+                <li>হৃদযন্ত্রের জন্য অত্যন্ত উপকারী</li>
+                <li>স্বাস্থ্য সচেতনদের প্রথম পছন্দ</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('লাল চাল - ১ কেজি', 120)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+</div>
+        </div>
+    </section>
+
+
+
+    <section id="products3" class="products-section3 product-section-box">
+        <div class="container">
+            <h2 class="section-title">ডাল আইটেম</h2>
+<div class="product-grid">
+    <!-- ১. দেশি মসুর ডাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="mosur.jpg" alt="দেশি মসুর ডাল">
+            </div>
+            <span class="product-tag">ডাল</span>
+            <h3 class="product-title">দেশি মসুর ডাল</h3>
+            <span class="product-weight">১ কেজি (Masoor Dal)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৩০</span>
+                <span class="old-price">৳ ১৪৫</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>দেশি ছোট দানার খাঁটি ডাল</li>
+                <li>খুব দ্রুত সেদ্ধ হয়</li>
+                <li>প্রোটিন ও আয়রনের চমৎকার উৎস</li>
+                <li>প্রতিদিনের খাবারের জন্য সেরা</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('দেশি মসুর ডাল - ১ কেজি', 130)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ২. ভাজা মুগ ডাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="mug.jpg" alt="ভাজা মুগ ডাল">
+            </div>
+            <span class="product-tag">ডাল</span>
+            <h3 class="product-title">ভাজা মুগ ডাল</h3>
+            <span class="product-weight">১ কেজি (Moong Dal)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৭০</span>
+                <span class="old-price">৳ ১৯০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>হালকা ভাজা ও দারুণ সুবাসযুক্ত</li>
+                <li>সহজে হজমযোগ্য ও পুষ্টিকর</li>
+                <li>খিচুড়ি ও বিশেষ রান্নার জন্য উপযুক্ত</li>
+                <li>উচ্চ ফাইবার ও ভিটামিন সমৃদ্ধ</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('ভাজা মুগ ডাল - ১ কেজি', 170)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৩. ছোলার ডাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="chola.jpg" alt="ছোলার ডাল">
+            </div>
+            <span class="product-tag">ডাল</span>
+            <h3 class="product-title">ছোলার ডাল</h3>
+            <span class="product-weight">১ কেজি (Chana Dal)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১২০</span>
+                <span class="old-price">৳ ১৩৫</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>হালুয়া ও স্পেশাল তরকারিতে ব্যবহৃত</li>
+                <li>উচ্চ ফাইবার ও প্রোটিন সমৃদ্ধ</li>
+                <li>রক্তে শর্করা নিয়ন্ত্রণে সহায়ক</li>
+                <li>খাঁটি ও পরিষ্কার দানা</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('ছোলার ডাল - ১ কেজি', 120)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৪. অড়হর ডাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="arohor.jpg" alt="অড়হর ডাল">
+            </div>
+            <span class="product-tag">ডাল</span>
+            <h3 class="product-title">অড়হর ডাল</h3>
+            <span class="product-weight">১ কেজি (Toor Dal)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৬০</span>
+                <span class="old-price">৳ ১৮০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>অত্যন্ত সুস্বাদু ও পুষ্টিকর</li>
+                <li>পটাশিয়াম ও ফাইবার সমৃদ্ধ</li>
+                <li>পেটের জন্য হালকা ও স্বাস্থ্যকর</li>
+                <li>ঐতিহ্যবাহী স্বাদের ডাল</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('অড়হর ডাল - ১ কেজি', 160)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৫. মটর ডাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="motor.jpg" alt="মটর ডাল">
+            </div>
+            <span class="product-tag">ডাল</span>
+            <h3 class="product-title">মটর ডাল</h3>
+            <span class="product-weight">১ কেজি (Motor Dal)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৯০</span>
+                <span class="old-price">৳ ১০৫</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>বড়া, পেঁয়াজু ও পুরি তৈরিতে সেরা</li>
+                <li>জিংক ও আয়রনে সমৃদ্ধ</li>
+                <li>সাশ্রয়ী মূল্যের পুষ্টিকর ডাল</li>
+                <li>সুন্দর ও চকচকে দানা</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('মটর ডাল - ১ কেজি', 90)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৬. মাষকলাই ডাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="maskalai.jpg" alt="মাষকলাই ডাল">
+            </div>
+            <span class="product-tag">ডাল</span>
+            <h3 class="product-title">মাষকলাই ডাল</h3>
+            <span class="product-weight">১ কেজি (Mashkalai Dal)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৬৫</span>
+                <span class="old-price">৳ ১৮৫</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>ঘন ও ঘনত্বের ডাল রান্নায় ব্যবহার্য</li>
+                <li>শরীরের বল ও শক্তি বাড়ায়</li>
+                <li>পেশি গঠনে অত্যন্ত কার্যকরী</li>
+                <li>ঐতিহ্যবাহী আয়ুর্বেদিক উপাদান</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('মাষকলাই ডাল - ১ কেজি', 165)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৭. খেসারি ডাল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="khesari.jpg" alt="খেসারি ডাল">
+            </div>
+            <span class="product-tag">ডাল</span>
+            <h3 class="product-title">খেসারি ডাল</h3>
+            <span class="product-weight">১ কেজি (Khesari Dal)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৮৫</span>
+                <span class="old-price">৳ ১০০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>মুচমুচে বড়া ও পেঁয়াজুর জন্য আদর্শ</li>
+                <li>প্রাকৃতিক কার্বোহাইড্রেটের উৎস</li>
+                <li>সাশ্রয়ী ও জনপ্রিয় ডাল</li>
+                <li>সহজে ও দ্রুত সিদ্ধ হয়</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('খেসারি ডাল - ১ কেজি', 85)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+</div>
+</div>
+    </section>
+
+
+
+    
+
+    <section id="products4" class="products-section4 product-section-box">
+        <div class="container">
+            <h2 class="section-title">তেল আইটেম</h2>
+
+            <div class="product-grid">
+    <!-- ১. খাঁটি সরিষার তেল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="sorisha.jpg" alt="সরিষার তেল">
+            </div>
+            <span class="product-tag">তেল</span>
+            <h3 class="product-title">খাঁটি সরিষার তেল</h3>
+            <span class="product-weight">১ লিটার (Mustard Oil)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ২১০</span>
+                <span class="old-price">৳ ২৩0</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>ঘানি ভাঙানো খাঁটি সরিষার তেল</li>
+                <li>তীব্র ঝাঁঝ ও প্রাকৃতিক ঘ্রাণ</li>
+                <li>ভর্তা ও রান্নায় অতুলনীয় স্বাদ</li>
+                <li>হৃদযন্ত্রের জন্য উপকারী</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('খাঁটি সরিষার তেল - ১ লিটার', 210)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ২. এক্সট্রা ভার্জিন অলিভ অয়েল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="olive.jpg" alt="অলিভ অয়েল">
+            </div>
+            <span class="product-tag">তেল</span>
+            <h3 class="product-title">এক্সট্রা ভার্জিন অলিভ অয়েল</h3>
+            <span class="product-weight">৫০০ মিলি (Olive Oil)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৮৫০</span>
+                <span class="old-price">৳ ৯৫০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>১০০% প্রিমিয়াম ইম্পোর্টেড তেল</li>
+                <li>সালাদ ও ডায়েট ফুডের জন্য সেরা</li>
+                <li>স্বাস্থ্যকর ফ্যাট ও অ্যান্টিঅক্সিডেন্ট সমৃদ্ধ</li>
+                <li>ত্বক ও চুলের যত্নে দারুণ কার্যকরী</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('এক্সট্রা ভার্জিন অলিভ অয়েল - ৫০০ মিলি', 850)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+
+    <!-- ৪. সয়াবিন তেল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="soyabin.jpg" alt="সয়াবিন তেল">
+            </div>
+            <span class="product-tag">তেল</span>
+            <h3 class="product-title">ব্র্যান্ডেড সয়াবিন তেল</h3>
+            <span class="product-weight">১ লিটার (Soybean Oil)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৭৫</span>
+                <span class="old-price">৳ ১৮৫</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>ডাবল রিফাইন্ড ও পরিষ্কার তেল</li>
+                <li>দৈনন্দিন ভাজা-পোড়া ও রান্নার জন্য উপযুক্ত</li>
+                <li>ভিটামিন এ ও ডি সমৃদ্ধ</li>
+                <li>হালকা টেক্সচার</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('ব্র্যান্ডেড সয়াবিন তেল - ১ লিটার', 175)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৬. তিলের তেল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="til.jpg" alt="তিলের তেল">
+            </div>
+            <span class="product-tag">তেল</span>
+            <h3 class="product-title">খাঁটি তিলের তেল</h3>
+            <span class="product-weight">৫০০ মিলি (Sesame Oil)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৬৫০</span>
+                <span class="old-price">৳ ৭০০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>প্রাকৃতিক অ্যান্টিঅক্সিডেন্টে ভরপুর</li>
+                <li>বাত ও পেশির ব্যথা কমাতে মালিশে ব্যবহৃত</li>
+                <li>ত্বকের যত্নে অত্যন্ত উপকারী</li>
+                <li>মজাদার সুবাসযুক্ত তেল</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('খাঁটি তিলের তেল - ৫০০ মিলি', 650)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৭. সানফ্লাওয়ার অয়েল -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="sunflower.jpg" alt="সানিফ্লাওয়ার অয়েল">
+            </div>
+            <span class="product-tag">তেল</span>
+            <h3 class="product-title">সানফ্লাওয়ার অয়েল (সূর্যমুখী তেল)</h3>
+            <span class="product-weight">১ লিটার (Sunflower Oil)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ২৫০</span>
+                <span class="old-price">৳ ২৭০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>ভিটামিন ই ও স্বাস্থ্যকর ফ্যাটে সমৃদ্ধ</li>
+                <li>হালকা ও সহজে হজমযোগ্য</li>
+                <li>ইমিউনিটি বাড়াতে সাহায্য করে</li>
+                <li>সুস্বাদু রান্নার জন্য চমৎকার</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('সানফ্লাওয়ার অয়েল - ১ লিটার', 250)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+</div>
+
+            </div>
+    </section>
+
+
+
+
+    <!-- Products Section -->
+    <section id="products" class="products-section product-section-box">
+        <div class="container">
+            <h2 class="section-title">মধু আইটেম</h2>
+
+            <div class="product-grid">
+<div class="product-card">
+    <!-- ১. মূল ডিটেইলস (ছবি, নাম, ওজন, দাম) -->
+    <div class="product-details">
+        <div class="product-img-box">
+            <img src="sundarban.jpg" alt="সুন্দরবনের খাঁটি মধু">
+        </div>
+        <span class="product-tag">মধু</span>
+        <h3 class="product-title">সুন্দরবনের মধু (Sundarban)</h3>
+        <span class="product-weight">৫০০ গ্রাম</span>
+        <div class="product-price">
+            <span class="current-price">৳ ৩০০</span>
+            <span class="old-price">৳ ৪৫০</span>
+        </div>
+    </div>
+
+    <!-- ২. হোভার ডিটেইলস (মাউস নিলে দেখা যাবে) -->
+    <div class="product-hover-info">
+        <h4>পণ্যের বিবরণ</h4>
+        <ul>
+            <li>১০০% প্রাকৃতিক ও খাঁটি</li>
+            <li>সুন্দরবনের ম্যানগ্রোভ বনের মধু</li>
+            <li>কোনো প্রকার ভেজাল বা চিনি মিশ্রিত নয়</li>
+            <li>লিভারের কার্যক্ষমতা বাড়াতে এবং লিভারকে বিষমুক্ত (detox) করতে সাহায্য করে।</li>
+        </ul>
+    </div>
+
+    <!-- ৩. বাটন -->
+    <button onclick="addToCart('সুন্দরবনের খাঁটি মধু - ৫০০ গ্রাম', 750)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+</div>
+
+                <div class="product-card">
+    <!-- ১. মূল ডিটেইলস (ছবি, নাম, ওজন, দাম) -->
+    <div class="product-details">
+        <div class="product-img-box">
+            <img src="licu.jpg" alt="লিচু ফুলের মধু">
+        </div>
+        <span class="product-tag">মধু</span>
+        <h3 class="product-title">লিচু ফুলের মধু (Lychee)</h3>
+        <span class="product-weight">৫০০ গ্রাম</span>
+        <div class="product-price">
+            <span class="current-price">৳ ২০০</span>
+            <span class="old-price">৳ ২৫০</span>
+        </div>
+    </div>
+
+    <!-- ২. হোভার ডিটেইলস (মাউস নিলে দেখা যাবে) -->
+    <div class="product-hover-info">
+        <h4>পণ্যের বিবরণ</h4>
+        <ul>
+            <li>এতে প্রচুর গ্লুকোজ ও ফ্রুক্টোজ থাকায় এটি শরীরকে দ্রুত শক্তি প্রদান করে</li>
+            <li>নিয়মিত খেলে ত্বকের আর্দ্রতা বজায় থাকে এবং ত্বক কোমল হয়</li>
+            <li>কোনো প্রকার ভেজাল বা চিনি মিশ্রিত নয়</li>
+            <li>রক্তচাপ নিয়ন্ত্রণে রাখতে সাহায্য করে, যা হৃদযন্ত্রের জন্য উপকারী</li>
+        </ul>
+    </div>
+
+    <!-- ৩. বাটন -->
+    <button onclick="addToCart('লিচু ফুলের মধু (Lychee) - ৫০০ গ্রাম', 750)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+</div>
+
+              <div class="product-card">
+    <!-- ১. মূল ডিটেইলস (ছবি, নাম, ওজন, দাম) -->
+    <div class="product-details">
+        <div class="product-img-box">
+            <img src="sorisa.jpg" alt="সরিষা ফুলের মধু">
+        </div>
+        <span class="product-tag">মধু</span>
+        <h3 class="product-title">সরিষা ফুলের মধু (Mustard Flower)</h3>
+        <span class="product-weight">৫০০ গ্রাম</span>
+        <div class="product-price">
+            <span class="current-price">৳ ১৫০</span>
+            <span class="old-price">৳ ১৮০</span>
+        </div>
+    </div>
+
+    <!-- ২. হোভার ডিটেইলস (মাউস নিলে দেখা যাবে) -->
+    <div class="product-hover-info">
+        <h4>পণ্যের বিবরণ</h4>
+        <ul>
+            <li>ক্যালসিয়াম ও খনিজ সমৃদ্ধ হওয়ায় এটি হাড় ও দাঁত গঠনে সহায়তা করে</li>
+            <li>দীর্ঘস্থায়ী শারীরিক দুর্বলতা কাটিয়ে উঠতে এটি একটি ভালো পথ্য</li>
+            <li>কোনো প্রকার ভেজাল বা চিনি মিশ্রিত নয়</li>
+            <li>চুলের স্বাস্থ্য রক্ষায় এবং গোড়া মজবুত করতে সরিষা ফুলের মধু কার্যকরী</li>
+        </ul>
+    </div>
+
+    <!-- ৩. বাটন -->
+    <button onclick="addToCart('সরিষা ফুলের মধু (Mustard Flower) - ৫০০ গ্রাম', 750)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+</div>
+
+                <div class="product-card">
+    <!-- ১. মূল ডিটেইলস (ছবি, নাম, ওজন, দাম) -->
+    <div class="product-details">
+        <div class="product-img-box">
+            <img src="kalojira.jpg" alt="কালোজিরা ফুলের মধু">
+        </div>
+        <span class="product-tag">মধু</span>
+        <h3 class="product-title">কালোজিরা ফুলের মধু (Black Cumin Flower)</h3>
+        <span class="product-weight">৫০০ গ্রাম</span>
+        <div class="product-price">
+            <span class="current-price">৳ ৩২০</span>
+            <span class="old-price">৳ ৪০০</span>
+        </div>
+    </div>
+
+    <!-- ২. হোভার ডিটেইলস (মাউস নিলে দেখা যাবে) -->
+    <div class="product-hover-info">
+        <h4>পণ্যের বিবরণ</h4>
+        <ul>
+            <li>১০০% প্রাকৃতিক ও খাঁটি</li>
+            <li>জয়েন্টের ব্যথা ও বাতের ব্যথা কমাতে প্রাকৃতিকভাবে সাহায্য করে</li>
+            <li>শরীরের ইমিউন সিস্টেম বা রোগ প্রতিরোধ ক্ষমতাকে বহুগুণ বাড়িয়ে দেয়</li>
+            <li>ফুসফুসের কার্যকারিতা বাড়ায়</li>
+        </ul>
+    </div>
+
+    <!-- ৩. বাটন -->
+    <button onclick="addToCart('কালোজিরা ফুলের মধু (Black Cumin Flower) - ৫০০ গ্রাম', 750)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+</div>
+            </div>
+        </div>
+    </section>
+
+
+<section id="products1" class="products-section1 product-section-box">
+        <div class="container">
+            <h2 class="section-title">ঘি আইটেম</h2>
+
+            <div class="product-grid">
+                
+                <!-- Product 1 -->
+                <div class="product-card">
+    <!-- ১. মূল ডিটেইলস (ছবি, নাম, ওজন, দাম) -->
+    <div class="product-details">
+        <div class="product-img-box">
+            <img src="gawa.jpg" alt="দেশি গাওয়া ঘি">
+        </div>
+        <span class="product-tag">ঘি</span>
+        <h3 class="product-title">দেশি গাওয়া ঘি (Cow Ghee)</h3>
+        <span class="product-weight">৫০০ গ্রাম (Honey)</span>
+        <div class="product-price">
+            <span class="current-price">৳ ৩৭০</span>
+            <span class="old-price">৳ ৫০০</span>
+        </div>
+    </div>
+
+    <!-- ২. হোভার ডিটেইলস (মাউস নিলে দেখা যাবে) -->
+    <div class="product-hover-info">
+        <h4>পণ্যের বিবরণ</h4>
+        <ul>
+            <li>১০০% প্রাকৃতিক ও খাঁটি</li>
+            <li>কোষ্ঠকাঠিন্য দূর করতে সাহায্য করে।</li>
+            <li>প্রাকৃতিকভাবে শরীরের রোগ প্রতিরোধ ক্ষমতা বৃদ্ধিতে সহায়তা করে</li>
+            <li>শরীরের পরিপাকতন্ত্রকে সক্রিয় রাখে</li>
+        </ul>
+    </div>
+
+    <!-- ৩. বাটন -->
+    <button onclick="addToCart('দেশি গাওয়া ঘি (Cow Ghee)- ৫০০ গ্রাম', 750)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+</div>
+
+
+             <div class="product-card">
+    <!-- ১. মূল ডিটেইলস (ছবি, নাম, ওজন, দাম) -->
+    <div class="product-details">
+        <div class="product-img-box">
+            <img src="buffelo.jpg" alt="মহিষের দুধের ঘি">
+        </div>
+        <span class="product-tag">ঘি</span>
+        <h3 class="product-title">মহিষের দুধের ঘি (Buffalo Ghee)</h3>
+        <span class="product-weight">৫০০ গ্রাম (Honey)</span>
+        <div class="product-price">
+            <span class="current-price">৳ ৪০০</span>
+            <span class="old-price">৳ ৫৫০</span>
+        </div>
+    </div>
+
+    <!-- ২. হোভার ডিটেইলস (মাউস নিলে দেখা যাবে) -->
+    <div class="product-hover-info">
+        <h4>পণ্যের বিবরণ</h4>
+        <ul>
+            <li>১০০% প্রাকৃতিক ও খাঁটি</li>
+            <li>হাড়কে মজবুত ও শক্তিশালী করে</li>
+            <li>চর্বি কমাতে সাহায্য করে</li>
+            <li>শরীর দুর্বল থাকলে বা শারীরিক পরিশ্রম বেশি হলে এটি দ্রুত শক্তি জোগায়</li>
+        </ul>
+    </div>
+
+    <!-- ৩. বাটন -->
+    <button onclick="addToCart('মহিষের দুধের ঘি (Buffalo Ghee) - ৫০০ গ্রাম', 750)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+</div>
+
+
+                <!-- Product 3 -->
+                <div class="product-card">
+    <!-- ১. মূল ডিটেইলস (ছবি, নাম, ওজন, দাম) -->
+    <div class="product-details">
+        <div class="product-img-box">
+            <img src="harbal.jpg" alt="আয়ুর্বেদিক ঘি">
+        </div>
+        <span class="product-tag">ঘি</span>
+        <h3 class="product-title">আয়ুর্বেদিক ঘি (Herbal Ghee)</h3>
+        <span class="product-weight">৫০০ গ্রাম (Honey)</span>
+        <div class="product-price">
+            <span class="current-price">৳ ৪৫০</span>
+            <span class="old-price">৳ ৭০০</span>
+        </div>
+    </div>
+
+    <!-- ২. হোভার ডিটেইলস (মাউস নিলে দেখা যাবে) -->
+    <div class="product-hover-info">
+        <h4>পণ্যের বিবরণ</h4>
+        <ul>
+            <li>১০০% প্রাকৃতিক ও খাঁটি</li>
+            <li>অনেক ভেষজ ঘি শরীর থেকে টক্সিন বা বিষাক্ত পদার্থ বের করে শরীরকে পরিশুদ্ধ করে</li>
+            <li>নিয়মিত সেবনে মস্তিষ্কের কার্যকারিতা বৃদ্ধি পায় এবং স্মৃতিশক্তি প্রখর হয়।</li>
+            <li>মানসিক চাপ কমাতে, উদ্বেগ দূর করতে এবং মনোযোগ বৃদ্ধিতে জাদুর মতো কাজ করে</li>
+        </ul>
+    </div>
+
+    <!-- ৩. বাটন -->
+    <button onclick="addToCart('আয়ুর্বেদিক বা ভেষজ ঘি (Herbal Ghee) - ৫০০ গ্রাম', 750)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+     <!-- Products Section -->
+    <section id="products5" class="products-section product-section-box">
+        <div class="container">
+            <h2 class="section-title">খেজুর আইটেম</h2>
+
+            <div class="product-grid">
+
+    <!-- ১. আজওয়া খেজুর -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="ajwa.jpg" alt="আজওয়া খেজুর">
+            </div>
+            <span class="product-tag">খেজুর</span>
+            <h3 class="product-title">আসল মদিনার আজওয়া খেজুর</h3>
+            <span class="product-weight">৫০০ গ্রাম (Ajwa Dates)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৭৫০</span>
+                <span class="old-price">৳ ৮৫০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>মদিনার পবিত্র ও সুস্বাদু খেজুর</li>
+                <li>অ্যান্টিঅক্সিডেন্ট ও পুষ্টিতে ভরপুর</li>
+                <li>হৃদরোগের ঝুঁকি কমাতে অত্যন্ত কার্যকরী</li>
+                <li>উচ্চ শক্তির চমৎকার প্রাকৃতিক উৎস</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('আজওয়া খেজুর - ৫০০ গ্রাম', 750)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ২. মরিয়ম খেজুর -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="moriom.jpg" alt="মরিয়ম খেজুর">
+            </div>
+            <span class="product-tag">খেজুর</span>
+            <h3 class="product-title">প্রিমিয়াম মরিয়ম খেজুর</h3>
+            <span class="product-weight">৫০০ গ্রাম (Mariam Dates)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৬০০</span>
+                <span class="old-price">৳ ৬৮০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>আকারে বড় ও দেখতে অত্যন্ত সুন্দর</li>
+                <li>কম মিষ্টি ও অত্যন্ত নরম টেক্সচার</li>
+                <li>ভিটামিন ও মিনারেল সমৃদ্ধ</li>
+                <li>ইফতার ও মেহমানদারির জন্য সেরা</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('মরিয়ম খেজুর - ৫০০ গ্রাম', 600)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৩. সুক্কারি খেজুর -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="sukkari.jpg" alt="সুক्কারি খেজুর">
+            </div>
+            <span class="product-tag">খেজুর</span>
+            <h3 class="product-title">সুক্কারি খেজুর (গোল্ডেন)</h3>
+            <span class="product-weight">৫০০ গ্রাম (Sukkari Dates)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৬৫০</span>
+                <span class="old-price">৳ ৭৫০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>প্রাকৃতিকভাব মুখেই মিলিয়ে যায়</li>
+                <li>অত্যন্ত মিষ্টি ও নরম রসালো</li>
+                <li>প্রাকৃতিক শক্তির দুর্দান্ত উৎস</li>
+                <li>হজমে সহায়ক ও পুষ্টিকর</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('সুক্কারি খেজুর - ৫০০ গ্রাম', 650)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৪. কালমি (মেডজুল) খেজুর -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="medjul.jpg" alt="মেডজুল খেজুর">
+            </div>
+            <span class="product-tag">খেজুর</span>
+            <h3 class="product-title">মেডজুল খেজুর (কিং সাইজ)</h3>
+            <span class="product-weight">৫০০ গ্রাম (Medjool Dates)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১,১০০</span>
+                <span class="old-price">৳ ১,২৫০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>খেজুরের রাজা হিসেবে পরিচিত</li>
+                <li>বড় আকৃতির ও প্রচুর মাখনের মতো নরম</li>
+                <li>প্রাকৃতিক ফাইবার ও পটাশিয়ামের আধার</li>
+                <li>ডায়েট ও এনার্জি বুস্টার হিসেবে সেরা</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('মেডজুল খেজুর - ৫০০ গ্রাম', 1100)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৫. দাবাস খেজুর -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="dabas.jpg" alt="দাবাস খেজুর">
+            </div>
+            <span class="product-tag">খেজুর</span>
+            <h3 class="product-title">ফ্রেশ দাবাস খেজুর</h3>
+            <span class="product-weight">৫০০ গ্রাম (Dabbas Dates)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৪৫০</span>
+                <span class="old-price">৳ ৫২০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>হালকা বাদামী রঙের চমৎকার স্বাদ</li>
+                <li>নরম ও সুস্বাদু কোয়ালিটি</li>
+                <li>দৈনিক খাওয়ার জন্য অত্যন্ত উপযোগী</li>
+                <li>সাশ্রয়ী মূল্যে প্রিমিয়াম মান</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('দাবাস খেজুর - ৫০০ গ্রাম', 450)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৬. জাহেদি খেজুর -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="jahedi.jpg" alt="জাহেদি খেজুর">
+            </div>
+            <span class="product-tag">খেজুর</span>
+            <h3 class="product-title">জাহেদি খেজুর</h3>
+            <span class="product-weight">৫০০ গ্রাম (Zahidi Dates)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৩৫০</span>
+                <span class="old-price">৳ ৪০০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>শুকনা ও শক্ত প্রকৃতির খেজুর</li>
+                <li>কম মিষ্টি ও দীর্ঘদিন সংরক্ষণযোগ্য</li>
+                <li>সাশ্রয়ী মূল্যের দারুণ পুষ্টিকর ফল</li>
+                <li>শরীরের ক্লান্তি দূর করতে সাহায্য করে</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('জাহেদি খেজুর - ৫০০ গ্রাম', 350)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৭. বরই বা আম্বার খেজুর -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="ambar.jpg" alt="আম্বর খেজুর">
+            </div>
+            <span class="product-tag">খেজুর</span>
+            <h3 class="product-title">মদিনার আম্বার খেজুর</h3>
+            <span class="product-weight">৫০০ গ্রাম (Amber Dates)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৯০০</span>
+                <span class="old-price">৳ ১,০৫০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>মদিনার অন্যতম ব্যয়বহুল প্রিমিয়াম জাত</li>
+                <li>বড় দানা ও ছোট বিচিযুক্ত</li>
+                <li>অসাধারণ ঘ্রাণ ও অতুলনীয় স্বাদ</li>
+                <li>উপহার দেওয়ার জন্য উপযুক্ত</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('মদিনার আম্বার খেজুর - ৫০০ গ্রাম', 900)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৮. সাধারণ প্যাকেট খেজুর (লোকাল) -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="packet.jpg" alt="সাধারণ খেজুর">
+            </div>
+            <span class="product-tag">খেজুর</span>
+            <h3 class="product-title">স্পেশাল প্যাকেট খেজুর</h3>
+            <span class="product-weight">৫০০ গ্রাম (Regular Dates)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ২৫০</span>
+                <span class="old-price">৳ ৩০০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>দৈনন্দিন ইফতারের জন্য সাশ্রয়ী</li>
+                <li>পরিষ্কার ও স্বাস্থ্যসম্মতভাবে প্যাক করা</li>
+                <li>প্রাকৃতিক ভিটামিন ও মিনারেল সমৃদ্ধ</li>
+                <li>সহজে পাওয়া যায় ও পপুলার</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('স্পেশাল প্যাকেট খেজুর - ৫০০ গ্রাম', 250)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+</div>
+</section>
+
+ <section id="products6" class="products-section product-section-box">
+        <div class="container">
+            <h2 class="section-title">চিড়ে আইটেম</h2>
+
+            <div class="product-grid">
+
+    <!-- ১. বাসমতি চিঁড়ে -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="basmoti cira.jpg" alt="বাসমতি চিঁড়ে">
+            </div>
+            <span class="product-tag">চিঁড়ে</span>
+            <h3 class="product-title">দেশি বাসমতি চিঁড়ে</h3>
+            <span class="product-weight">১ কেজি (Basmati Chira)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৯০</span>
+                <span class="old-price">৳ ১১০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>চিকন ও পরিষ্কার বাসমতি ধান থেকে তৈরি</li>
+                <li>সহজে ধোয়া ও নরম হয়</li>
+                <li>দুধ ও দইয়ের সাথে খাওয়ার জন্য সেরা</li>
+                <li>সহজে হজমযোগ্য এবং পুষ্টিকর</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('দেশি বাসমতি চিঁড়ে - ১ কেজি', 90)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ২. লাল চালের চিঁড়ে -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="lalchal.jpg" alt="লাল চালের চিঁড়ে">
+            </div>
+            <span class="product-tag">চিঁড়ে</span>
+            <h3 class="product-title">লাল চালের চিঁড়ে</h3>
+            <span class="product-weight">৫০০ গ্রাম (Red Rice Chira)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৮০</span>
+                <span class="old-price">৳ ১০০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>লাল চালের পুষ্টিগুণে ভরপুর</li>
+                <li>উচ্চ ফাইবার ও মিনারেল সমৃদ্ধ</li>
+                <li>ডায়াবেটিক ও স্বাস্থ্য সচেতনদের জন্য উপযুক্ত</li>
+                <li>প্রাকৃতিক শক্তির চমৎকার উৎস</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('লাল চালের অর্গানিক চিঁড়ে - ৫০০ গ্রাম', 80)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৩. গ্যাভিন বা প্যাকিং চিঁড়ে -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="mota.jpg" alt="স্পেশাল চিঁড়ে">
+            </div>
+            <span class="product-tag">চিঁড়ে</span>
+            <h3 class="product-title">স্পেশাল মোটা চিঁড়ে</h3>
+            <span class="product-weight">১ কেজি (Special Thick Chira)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৭০</span>
+                <span class="old-price">৳ ৯০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>ভাজা বা খিচুড়ি রান্নার জন্য উপযোগী</li>
+                <li>মোটা দানা যা বেশিক্ষণ শক্ত থাকে</li>
+                <li>সাশ্রয়ী ও পুষ্টিকর</li>
+                <li>পরিষ্কার ও প্রিমিয়াম গ্রেড</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('স্পেশাল মোটা চিঁড়ে - ১ কেজি', 70)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+                </section>
+
+
+                <section id="products7" class="products-section product-section-box">
+        <div class="container">
+            <h2 class="section-title">সেমাই আইটেম</h2>
+
+            <div class="product-grid">
+
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="lacca.jpg" alt="লাচ্ছা সেমাই">
+            </div>
+            <span class="product-tag">সেমাই</span>
+            <h3 class="product-title">ঘিয়ে ভাজা প্রিমিয়াম লাচ্ছা সেমাই</h3>
+            <span class="product-weight">২০০ গ্রাম (Laccha Semai)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৬০</span>
+                <span class="old-price">৳ ৭৫</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>খাঁটি ঘিয়ে হালকা সোনালী করে ভাজা</li>
+                <li>দারুণ মচমচে ও সুবাসযুক্ত</li>
+                <li>খুব দ্রুত দুধ বা চিনির সিরায় মিশে যায়</li>
+                <li>ঈদ বা যেকোনো আয়োজনে অপরিহার্য</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('ঘিয়ে ভাজা প্রিমিয়াম লাচ্ছা সেমাই - ২০০ গ্রাম', 60)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+
+    <!-- ৬. রোস্টেড চিকন সেমাই -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="varmiceli.jpg" alt="চিকন সেমাই">
+            </div>
+            <span class="product-tag">সেমাই</span>
+            <h3 class="product-title">রোস্টেড চিকন বার্মিভেলি সেমাই</h3>
+            <span class="product-weight">৩০০ গ্রাম (Roasted Vermicelli)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৬৫</span>
+                <span class="old-price">৳ ৮০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>ঝাল সেমাই বা উপমা রান্নার জন্য আদর্শ</li>
+                <li>আগে থেকেই হালকা ভাজা</li>
+                <li>ঝরঝরে ও সুস্বাদু</li>
+                <li>সহজে ও দ্রুত রান্না করা যায়</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('রোস্টেড চিকন বার্মিভেলি সেমাই - ৩০০ গ্রাম', 65)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+                </section>
+
+                  <section id="products8" class="products-section product-section-box">
+        <div class="container">
+            <h2 class="section-title">কিসমিস আইটেম</h2>
+
+            <div class="product-grid">
+
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="golden.jpg" alt="গোল্ডেন কিসমিস">
+            </div>
+            <span class="product-tag">কিসমিস</span>
+            <h3 class="product-title">প্রিমিয়াম গোল্ডেন কিসমিস</h3>
+            <span class="product-weight">২৫০ গ্রাম (Golden Raisins)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৬০</span>
+                <span class="old-price">৳ ১৮০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>বড় আকৃতির ও মিষ্টি রসালো</li>
+                <li>পোলাও, পায়েস ও ডেজার্টের সৌন্দর্য বাড়ায়</li>
+                <li>প্রাকৃতিক অ্যান্টিঅক্সিডেন্টে ভরপুর</li>
+                <li>হজমে সহায়ক ও পুষ্টিকর</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('প্রিমিয়াম গোল্ডেন কিসমিস - ২৫০ গ্রাম', 160)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৮. কালো কিসমিস -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="black.jpg" alt="কালো কিসমিস">
+            </div>
+            <span class="product-tag">কিসমিস</span>
+            <h3 class="product-title">খাঁটি ব্ল্যাক কিসমিস (কালো কিসমিস)</h3>
+            <span class="product-weight">২৫০ গ্রাম (Black Raisins)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ২০০</span>
+                <span class="old-price">৳ ২৩০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>আয়রন ও ভিটামিনে সমৃদ্ধ ঔষধি গুণসম্পন্ন</li>
+                <li>রক্তস্বল্পতা দূর করতে অত্যন্ত কার্যকরী</li>
+                <li>সকালে ভিজিয়ে খাওয়ার জন্য সেরা</li>
+                <li>ত্বক ও চুলের যত্নে দারুণ উপকারী</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('খাঁটি ব্ল্যাক কিসমিস - ২৫০ গ্রাম', 200)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৯. গ্রিন বা সুলতানা কিসমিস -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="green.jpg" alt="সবুজ কিসমিস">
+            </div>
+            <span class="product-tag">কিসমিস</span>
+            <h3 class="product-title">দীর্ঘাকৃতির গ্রিন কিসমিস</h3>
+            <span class="product-weight">২৫০ গ্রাম (Green Raisins)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ২২০</span>
+                <span class="old-price">৳ ২৫০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>অত্যন্ত মিষ্টি ও প্রাকৃতিকভাবে শুকানো</li>
+                <li>স্মার্ট স্ন্যাক্স হিসেবে খাওয়ার উপযোগী</li>
+                <li>প্রাকৃতিক ভিটামিন সি ও বি কম্প্লেক্স সমৃদ্ধ</li>
+                <li>প্রিমিয়াম ইমপোর্টেড কোয়ালিটি</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('দীর্ঘাকৃতির গ্রিন কিসমিস - ২৫০ গ্রাম', 220)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+                </section>
+
+
+                  <section id="products9" class="products-section product-section-box">
+        <div class="container">
+            <h2 class="section-title">বাদাম আইটেম</h2>
+
+            <div class="product-grid">
+
+   <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="kathbadam.jpg" alt="কাঠবাদাম">
+            </div>
+            <span class="product-tag">বাদাম</span>
+            <h3 class="product-title">আমেরিকান প্রিমিয়াম কাঠবাদাম</h3>
+            <span class="product-weight">২৫০ গ্রাম (Almonds)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৩৫০</span>
+                <span class="old-price">৳ ৪০০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>১০০% খাঁটি ও মচমচে আমদানিকৃত বাদাম</li>
+                <li>স্মৃতিশক্তি ও বুদ্ধিবৃত্তিক কার্যকারিতা বাড়ায়</li>
+                <li>ভিটামিন ই এবং স্বাস্থ্যকর ফ্যাটে ভরপুর</li>
+                <li>হৃদযন্ত্র সুস্থ রাখতে সাহায্য করে</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('আমেরিকান প্রিমিয়াম কাঠবাদাম - ২৫০ গ্রাম', 350)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ১১. কাজুবাদাম -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="kajubadam.jpg" alt="কাজুবাদাম">
+            </div>
+            <span class="product-tag">বাদাম</span>
+            <h3 class="product-title">সাদা আস্ত কাজুবাদাম (W320)</h3>
+            <span class="product-weight">২৫০ গ্রাম (Cashew Nuts)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৩৮০</span>
+                <span class="old-price">৳ ৪৩০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>গ্রেড-ডব্লিউ ৩২০ এর পরিষ্কার ও আস্ত বাদাম</li>
+                <li>প্রোটিন ও খনিজে ভরপুর সুস্বাদু স্ন্যাক্স</li>
+                <li>বিরিয়ানি ও মিষ্টি খাবারে জাদুকরী স্বাদ আনে</li>
+                <li>হাড়ের গঠন মজবুত করে</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('সাদা আস্ত কাজুবাদাম - ২৫০ গ্রাম', 380)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ১২. পেস্তা বাদাম -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="pestabadam.jpg" alt="পেস্তা বাদাম">
+            </div>
+            <span class="product-tag">বাদাম</span>
+            <h3 class="product-title">ইরানি প্রিমিয়াম পেস্তা বাদাম</h3>
+            <span class="product-weight">২৫০ গ্রাম (Pistachios)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ৬৫০</span>
+                <span class="old-price">৳ ৭৫০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>উচ্চমানের সুস্বাদু ও রোস্টেড পেস্তা</li>
+                <li>অ্যান্টিঅক্সিডেন্ট ও ফাইবার সমৃদ্ধ</li>
+                <li>চোখের স্বাস্থ্য ও রোগ প্রতিরোধ ক্ষমতা বাড়ায়</li>
+                <li>শাহী ডেজার্ট ও শেক তৈরিতে অপরিহার্য</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('ইরানি প্রিমিয়াম পেস্তা বাদাম - ২৫০ গ্রাম', 650)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="chinabadam.jpg" alt="কাঁচা চীনাবাদাম">
+            </div>
+            <span class="product-tag">বাদাম</span>
+            <h3 class="product-title">ফ্রেশ কাঁচা চীনাবাদাম (খোসা ছাড়ানো)</h3>
+            <span class="product-weight">৫০০ গ্রাম (Raw Peanuts)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৪০</span>
+                <span class="old-price">৳ ১৬০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>১০০% খাঁটি ও বাছাইকৃত কাঁচা বাদাম</li>
+                <li>নিজেদের পছন্দমতো ভেজে খাওয়ার উপযোগী</li>
+                <li>প্রোটিন ও স্বাস্থ্যকর ফ্যাটে ভরপুর</li>
+                <li>রান্না বা বিভিন্ন রেসিপিতে ব্যবহারের জন্য সেরা</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('ফ্রেশ কাঁচা চীনাবাদাম - ৫০০ গ্রাম', 150)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+                </section>
+
+
+                 <section id="products10" class="products-section product-section-box">
+        <div class="container">
+            <h2 class="section-title">মসলা আইটেম</h2>
+
+            <div class="product-grid">
+
+   <!-- ১. হলুদ গুঁড়া -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="holud.jpg" alt="হলুদ গুঁড়া">
+            </div>
+            <span class="product-tag">মসলা</span>
+            <h3 class="product-title">খাঁটি হলুদ গুঁড়া (Turmeric Powder)</h3>
+            <span class="product-weight">৫০০ গ্রাম</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১২০</span>
+                <span class="old-price">৳ ১৫০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>১০০% ভেজালমুক্ত ও ঘানি ভাঙা হলুদ</li>
+                <li>প্রাকৃতিক রঙ ও সুন্দর সুঘ্রাণ</li>
+                <li>অ্যান্টিসেপটিক ও রোগ প্রতিরোধক গুণসমৃদ্ধ</li>
+                <li>রান্নায় আনে নিখুঁত স্বাদ ও বর্ণ</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('খাঁটি হলুদ গুঁড়া - ৫০০ গ্রাম', 120)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ২. মরিচ গুঁড়া -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="moric.jpg" alt="মরিচ গুঁড়া">
+            </div>
+            <span class="product-tag">মসলা</span>
+            <h3 class="product-title">ঝাল ও সুস্বাদু মরিচ গুঁড়া (Chili Powder)</h3>
+            <span class="product-weight">৫০০ গ্রাম</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৮০</span>
+                <span class="old-price">৳ ২১০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>বাছাইকৃত শুকনা লাল মরিচ থেকে তৈরি</li>
+                <li>প্রাকৃতিক ঝাঁঝ ও লোভনীয় লাল রঙ</li>
+                <li>কোনো কৃত্রিম রঙ বা কেমিক্যাল মিশ্রিত নয়</li>
+                <li>পরিষ্কার ও স্বাস্থ্যসম্মতভাবে প্যাকেটজাত</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('ঝাল ও সুস্বাদু মরিচ গুঁড়া - ৫০০ গ্রাম', 180)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৩. ধনিয়া গুঁড়া -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="dhone.jpg" alt="ধনিয়া গুঁড়া">
+            </div>
+            <span class="product-tag">মসলা</span>
+            <h3 class="product-title">সুগন্ধযুক্ত ধনিয়া গুঁড়া (Coriander Powder)</h3>
+            <span class="product-weight">৫০০ গ্রাম</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৩০</span>
+                <span class="old-price">৳ ১৬০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>আসল ধনিয়া বীজ রোস্ট করে ভাঙানো</li>
+                <li>রান্নায় চমৎকার সুবাস ও স্বাদ যোগ করে</li>
+                <li>হজমে সহায়তা করে ও পুষ্টিগুণ বজায় রাখে</li>
+                <li>১০০% খাঁটি ও তাজা</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('সুগন্ধযুক্ত ধনিয়া গুঁড়া - ৫০০ গ্রাম', 130)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৪. জিরা গুঁড়া -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="jira.jpg" alt="জিরা গুঁড়া">
+            </div>
+            <span class="product-tag">মসলা</span>
+            <h3 class="product-title">প্রিমিয়াম জিরা গুঁড়া (Cumin Powder)</h3>
+            <span class="product-weight">২৫০ গ্রাম</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৬০</span>
+                <span class="old-price">৳ ১৯০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>আমদানিকৃত ও দেশি জিরা মিশ্রিত</li>
+                <li>তীব্র ও চমৎকার ঘ্রাণযুক্ত</li>
+                <li>তরকারি ও ভর্তায় পারফেক্ট স্বাদ আনে</li>
+                <li>মুখের রুচি বাড়াতে দারুণ কার্যকরী</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('প্রিমিয়াম জিরা গুঁড়া - ২৫০ গ্রাম', 160)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৫. গরম মসলা গুঁড়া -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="gorom mosla.jpg" alt="গরম মসলা গুঁড়া">
+            </div>
+            <span class="product-tag">মসলা</span>
+            <h3 class="product-title">শাহী গরম মসলা গুঁড়া (Garam Masala)</h3>
+            <span class="product-weight">১০০ গ্রাম</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১০০</span>
+                <span class="old-price">৳ ১২০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>এলাচ, দারুচিনি ও লবঙ্গের নিখুঁত সংমিশ্রণ</li>
+                <li>খাবারে আনে রেস্টুরেন্টের মতো শাহি ঘ্রাণ</li>
+                <li>মাংস ও বিরিয়ানির রান্নায় অপরিহার্য</li>
+                <li>তাজা মসলার তৈরি প্রিমিয়াম কোয়ালিটি</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('শাহী গরম মসলা গুঁড়া - ১০০ গ্রাম', 100)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+    <!-- ৬. আদা ও রসুন বাটা পেস্ট -->
+    <div class="product-card">
+        <div class="product-details">
+            <div class="product-img-box">
+                <img src="ada rosun.jpg" alt="আদা রসুন পেস্ট">
+            </div>
+            <span class="product-tag">মসলা</span>
+            <h3 class="product-title">ফ্রেশ আদা-রসুন পেস্ট কম্বো</h3>
+            <span class="product-weight">৫০০ গ্রাম (Ginger-Garlic Paste)</span>
+            <div class="product-price">
+                <span class="current-price">৳ ১৪০</span>
+                <span class="old-price">৳ ১৭০</span>
+            </div>
+        </div>
+        <div class="product-hover-info">
+            <h4>পণ্যের বিবরণ</h4>
+            <ul>
+                <li>১০০% খাঁটি আদা ও রসুনের মিশ্রণ</li>
+                <li>রান্নার সময় বাঁচানোর জন্য দারুণ সহজ সমাধান</li>
+                <li>কোনো ক্ষতিকারক প্রিজারভেটিভ ছাড়া প্রস্তুত</li>
+                <li>দীর্ঘদিন ভালো রাখার উপযোগী প্যাকেজিং</li>
+            </ul>
+        </div>
+        <button onclick="addToCart('ফ্রেশ আদা-রসুন পেস্ট কম্বো - ৫০০ গ্রাম', 140)" class="add-to-cart-btn">কার্টে যোগ করুন</button>
+    </div>
+
+</div>
+
+                </section>
+
+
+
+
+<section id="about" class="about-section-wrapper">
+
+    <!-- 1. Page Banner -->
+    <div class="about-banner">
+        <div class="about-container">
+            <h1>আমাদের সম্পর্কে জেনে নিন</h1>
+            <p>নিরাপদ ও খাঁটি খাদ্যের বিশ্বস্ত ঠিকানা — ঘরের বাজার</p>
+        </div>
+    </div>
+
+    <!-- 2. Story Section -->
+    <div class="about-story">
+        <div class="about-container">
+            <div class="about-grid-2">
+                <div class="about-text">
+                    <h2>আমরা কীভাবে কাজ করি?</h2>
+                    <p>আজকের ভেজালের যুগে সঠিক ও স্বাস্থ্যসম্মত খাবার পাওয়া অত্যন্ত কঠিন হয়ে পড়েছে। "ঘরের বাজার" গড়ে উঠেছে একদম প্রাকৃতিকভাবে উৎপাদিত ও সংগৃহীত খাদ্যপণ্য সরাসরি আপনার রান্নাঘরে পৌঁছে দেওয়ার অঙ্গীকার নিয়ে।</p>
+                    <p>আমরা সুন্দরবনের খাঁটি মধু, প্রিমিয়াম কোয়ালিটির ঘি, পুষ্টিকর চিয়া সিডস ও মধ্যপ্রাচ্যের আসল খেজুর সরাসরি সঠিক উৎস থেকে সংগ্রহ করি। কোন প্রকার কেমিক্যাল বা ভেজাল ছাড়াই আমরা আপনার স্বাস্থ্য সুরক্ষায় কাজ করে যাচ্ছি।</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&q=80&w=600" alt="খাঁটি পণ্য">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Mission & Vision -->
+    <div class="about-values">
+        <div class="about-container">
+            <h2 class="about-title">আমাদের মূল লক্ষ্য ও উদ্দেশ্য</h2>
+            <div class="about-card-grid">
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3>আমাদের লক্ষ্য (Mission)</h3>
+                    <p>বাংলাদেশের প্রতিটি পরিবারে নিরাপদ, পুষ্টিকর ও অর্গানিক খাবার পৌঁছে দিয়ে সুস্থ জাতি গঠনে ভূমিকা রাখা।</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3>আমাদের ভিশন (Vision)</h3>
+                    <p>খাদ্যদ্রব্যের গুণগত মানের দিক থেকে দেশের ১ নম্বর নির্ভরযোগ্য অনলাইন অর্গানিক শপ হিসেবে প্রতিষ্ঠা লাভ করা।</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>গুণগত মানের নিশ্চয়তা</h3>
+                    <p>আমরা সরাসরি কৃষক ও বিশ্বস্ত সোর্স থেকে পণ্য সংগ্রহ করি, ফলে আমরা দিতে পারি শতভাগ বিশুদ্ধতার গ্যারান্টি।</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Location & Map Section -->
+    <div class="about-location">
+        <div class="about-container">
+            <h2 class="about-title">আমাদের লোকেশন</h2>
+            <div class="about-location-box">
+                
+                <!-- Contact Details -->
+                <div class="about-contact-details">
+                    <h3>যোগাযোগ করুন</h3>
+                    
+                    <div class="about-contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>ঠিকানা</h4>
+                            <p>বানেশ্বর, রাজশাহী</p>
+                        </div>
+                    </div>
+
+                    <div class="about-contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>ফোন নম্বর</h4>
+                            <p>+8801751333225</p>
+                        </div>
+                    </div>
+
+                    <div class="about-contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h4>ইমেইল ঠিকানা</h4>
+                            <p>support123@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map -->
+                <div class="about-map-wrapper">
+                    <iframe 
+                        class="about-map"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.523456789!2d90.4285!3d23.7645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c78f12345678%3A0x123456789abcdef!2sBanasree%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1680000000000!5m2!1sen!2sbd" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+
+
+
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#"> <!-- আপনার হোমপেইজের লিংক দিন -->
+        <img src="nur.png" alt="Ghorer Bazar" class="footer-logo">
+    </a>
+                    <p class="footer-text">নিরাপদ খাদ্য পৌঁছে যাক প্রতিটি পরিবারের ঘরে। আমরা শতভাগ ভেজালমুক্ত ও অর্গানিক পণ্যের নিশ্চয়তা প্রদান করি।</p>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-title">যোগাযোগ</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> বানেশ্বর, রাজশাহী</p>
+                    <p><i class="fa-solid fa-phone"></i> +8801751333225</p>
+                    <p><i class="fa-solid fa-envelope"></i> support123@gmail.com</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">সোশ্যাল মিডিয়া</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Ghorer Bazar. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Bottom Navbar for Mobile -->
+    <div class="mobile-bottom-bar">
+        <div class="mobile-bottom-content">
+            <a href="#" class="mobile-bottom-item">
+                <i class="fa-solid fa-house"></i>
+                <span>হোম</span>
+            </a>
+            <button onclick="toggleMobileSideMenu()" class="mobile-bottom-item">
+                <i class="fa-solid fa-bars"></i>
+                <span>মেনু</span>
+            </button>
+            <button onclick="toggleCart()" class="mobile-bottom-item" style="position:relative;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count-bottom" style="position:absolute; top:-12px; right:22px; background:#111827; color:white; font-size:9px; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid #f97316;">0</span>
+                <span>কার্ট</span>
+            </button>
+            
+        </div>
+    </div>
+
+    <!-- Cart Drawer Modal -->
+    <div id="cart-drawer" class="cart-modal">
+        <div class="cart-drawer-content">
+            <div>
+                <div class="cart-header">
+                    <h3 style="font-weight:700; font-size:18px;">আপনার শপিং কার্ট</h3>
+                    <button onclick="toggleCart()" style="color:#6b7280; font-size:20px;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="cart-items" class="cart-items-container">
+                    <p style="color:#6b7280; font-size:14px; text-align:center; padding: 32px 0;">কার্ট খালি আছে!</p>
+                </div>
+
+                <div id="checkout-form" class="cart-form hidden">
+                    <h4 style="font-weight:600; font-size:14px; margin-bottom:8px; color:#9a3412;">ডেলিভারির তথ্য দিন:</h4>
+                    <div>
+                        <input type="text" id="cust-name" placeholder="আপনার নাম">
+                        <input type="text" id="cust-phone" placeholder="মোবাইল নম্বর">
+                        <textarea id="cust-address" placeholder="পূর্ণ ঠিকানা (বাসা নং, রোড, এলাকা)" style="height:64px;"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>মোট:</span>
+                    <span id="cart-total">৳ ০</span>
+                </div>
+                <button onclick="proceedToCheckout()" id="checkout-btn" class="btn-confirm">
+    <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 18px;"></i> হোয়াটসঅ্যাপে অর্ডার পাঠান
+</button>
+            </div>
+        </div>
+    </div>
+
+ <button id="backToTop" class="back-to-top-btn" title="Go to top">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+
+
+    <!-- Script Functions -->
+    <script>
+      let cart = [];
+const myWhatsAppNumber = "8801332561231";
+
+function toggleCart() {
+    const modal = document.getElementById('cart-drawer'); // আপনার HTML-এ যদি আইডি cart-drawer হয়
+    if (modal) {
+        modal.classList.toggle('open');
+    }
+}
+// Side Drawer Toggle
+function toggleMobileSideMenu() {
+    const menu = document.getElementById('side-menu');
+    const overlay = document.getElementById('side-menu-overlay');
+
+    if (menu) menu.classList.toggle('active');
+    if (overlay) overlay.classList.toggle('active');
+}
+
+// Smooth Accordion Toggle Function for Mobile Category
+function toggleMobileCategory() {
+    const catMenu = document.getElementById('mobile-cat-dropdown');
+    const icon = document.getElementById('mobile-cat-icon');
+    
+    if (catMenu) catMenu.classList.toggle('open');
+    if (icon) icon.classList.toggle('rotate-180');
+}
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCartUI();
+    
+    // কার্ট মোডালটি অ্যানিমেশন হয়ে সাথে সাথে ওপেন হয়ে যাবে
+    const cartModal = document.getElementById('cart-drawer');
+    if (cartModal) {
+        cartModal.classList.add('open');
+    }
+}
+
+function updateCartUI() {
+    const cartCountTop = document.getElementById('cart-count-top');
+    const cartCountBottom = document.getElementById('cart-count-bottom');
+    const floatingCartCount = document.getElementById('floating-cart-count');
+    const floatingCartTotal = document.getElementById('floating-cart-total');
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const checkoutForm = document.getElementById('checkout-form');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    const totalItems = cart.length;
+    if (cartCountTop) cartCountTop.innerText = totalItems;
+    if (cartCountBottom) cartCountBottom.innerText = totalItems;
+    if (floatingCartCount) floatingCartCount.innerText = totalItems + " Items";
+
+    if (totalItems === 0) {
+        if (cartItems) cartItems.innerHTML = '<p style="color:#6b7280; font-size:14px; text-align:center; padding: 32px 0;">কার্ট খালি আছে!</p>';
+        if (cartTotal) cartTotal.innerText = '৳ ০';
+        if (floatingCartTotal) floatingCartTotal.innerText = '৳ 0.00';
+        if (checkoutForm) checkoutForm.classList.add('hidden');
+        if (checkoutBtn) checkoutBtn.innerText = 'অর্ডার কনফার্ম করুন';
+        return;
+    }
+
+    let total = 0;
+    if (cartItems) {
+        cartItems.innerHTML = '';
+        cart.forEach((item, index) => {
+            total += item.price;
+            cartItems.innerHTML += `
+                <div class="cart-item-row">
+                    <div>
+                        <h4 style="font-size:14px; font-weight:600;">${item.name}</h4>
+                        <p style="font-size:12px; color:#6b7280;">৳ ${item.price}</p>
+                    </div>
+                    <button onclick="removeFromCart(${index})" style="color:#ef4444; font-size:14px;"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `;
+        });
+    }
+
+    if (cartTotal) cartTotal.innerText = '৳ ' + total;
+    if (floatingCartTotal) floatingCartTotal.innerText = '৳ ' + total;
+    if (checkoutForm) checkoutForm.classList.remove('hidden');
+    if (checkoutBtn) checkoutBtn.innerText = 'হোয়াটসঅ্যাপে অর্ডার পাঠান';
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+}
+
+function proceedToCheckout() {
+    if (cart.length === 0) return;
+
+    const name = document.getElementById('cust-name').value.trim();
+    const phone = document.getElementById('cust-phone').value.trim();
+    const address = document.getElementById('cust-address').value.trim();
+
+    if (!name || !phone || !address) {
+        alert('দয়া করে আপনার নাম, মোবাইল নম্বর এবং ঠিকানা পূরণ করুন!');
+        return;
+    }
+
+    let orderDetails = `*নতুন অর্ডার এসেছে!*%0A%0A`;
+    orderDetails += `*গ্রাহকের নাম:* ${name}%0A`;
+    orderDetails += `*মোবাইল নম্বর:* ${phone}%0A`;
+    orderDetails += `*ঠিকানা:* ${address}%0A%0A`;
+    orderDetails += `*পণ্যের তালিকা:*%0A`;
+
+    let total = 0;
+    cart.forEach((item, idx) => {
+        orderDetails += `${idx + 1}. ${item.name} - ৳${item.price}%0A`;
+        total += item.price;
+    });
+
+    orderDetails += `%0A*মোট মূল্য:* ৳${total}`;
+
+    const whatsappUrl = `https://wa.me/${myWhatsAppNumber}?text=${orderDetails}`;
+    window.open(whatsappUrl, '_blank');
+}
+
+// ইউনিভার্সাল ফিল্টার ফাংশন (পিসি, ট্যাব ও মোবাইল উভয়ের জন্য)
+function applyCustomFilter(searchInput) {
+    searchInput = searchInput.toLowerCase().trim();
+    const categorySections = document.querySelectorAll('.product-section-box');
+    let totalVisibleProducts = 0;
+
+    if (searchInput === "") {
+        resetSearchFilter();
+        return;
+    }
+
+    categorySections.forEach(section => {
+        const productCards = section.querySelectorAll('.product-card');
+        let hasVisibleProduct = false;
+
+        productCards.forEach(card => {
+            const cardText = card.innerText.toLowerCase();
+            
+            if (cardText.includes(searchInput)) {
+                card.style.display = ""; 
+                hasVisibleProduct = true;
+                totalVisibleProducts++;
+            } else {
+                card.style.display = "none"; 
+            }
+        });
+
+        if (hasVisibleProduct) {
+            section.style.display = "block";
+        } else {
+            section.style.display = "none";
+        }
+    });
+
+    handleNoProductMessage(totalVisibleProducts, searchInput);
+}
+
+// মেসেজ এবং নিচে সুন্দর "সব পণ্য দেখুন / আগের পেজে ফিরে যান" বাটন হ্যান্ডেল করার ফাংশন
+function handleNoProductMessage(count, searchInput) {
+    let msgContainer = document.getElementById('no-product-msg');
+
+    if (!msgContainer) {
+        msgContainer = document.createElement('div');
+        msgContainer.id = 'no-product-msg';
+        msgContainer.style.textAlign = "center";
+        msgContainer.style.padding = "25px 0";
+        msgContainer.style.fontSize = "16px";
+        msgContainer.style.color = "#6b7280";
+        
+        const firstSection = document.querySelector('[class^="products-section"]') || document.querySelector('.product-section-box');
+        if (firstSection) {
+            firstSection.parentNode.insertBefore(msgContainer, firstSection);
+        }
+    }
+
+    if (searchInput !== "") {
+        let contentHtml = '';
+        
+        if (count === 0) {
+            contentHtml += `<p style="margin-bottom: 15px; color: #ef4444; font-weight: 500;">দুঃখিত, কোনো পণ্য খুঁজে পাওয়া যায়নি!</p>`;
+        }
+
+        // প্রডাক্ট থাক বা না থাক, নীল রঙের বাটনটি সবসময় দেখাবে
+        contentHtml += `
+            <div style="margin-bottom: 10px;">
+                <button onclick="resetSearchFilter()" style="background: #2563eb; color: #ffffff; border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);">
+                    <i class="fa-solid fa-arrow-left" style="margin-right: 6px;"></i> সব পণ্য দেখুন / আগের পেজে ফিরে যান
+                </button>
+            </div>
+        `;
+
+        msgContainer.innerHTML = contentHtml;
+        msgContainer.style.display = "block";
+    } else {
+        msgContainer.style.display = "none";
+    }
+}
+
+function resetSearchFilter() {
+    const desktopInput = document.getElementById("product-search");
+    const popupSearchInput = document.getElementById("popup-product-search");
+
+    if (desktopInput) desktopInput.value = "";
+    if (popupSearchInput) popupSearchInput.value = "";
+
+    const categorySections = document.querySelectorAll('.product-section-box');
+    categorySections.forEach(section => {
+        section.style.display = "block";
+        const productCards = section.querySelectorAll('.product-card');
+        productCards.forEach(card => {
+            card.style.display = "";
+        });
+    });
+
+    let msgContainer = document.getElementById('no-product-msg');
+    if (msgContainer) {
+        msgContainer.style.display = "none";
+    }
+
+    // যদি `#products2` সেকশনে স্মুথলি যেতে চান
+    const targetSection = document.getElementById('products2');
+    if (targetSection) {
+        targetSection.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+
+
+// Back to Top Button Logic
+const backToTopBtn = document.querySelector('.back-to-top-btn');
+if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.style.display = 'flex';
+        } else {
+            backToTopBtn.style.display = 'none';
+        }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// Search Modal, Desktop Input & Enter Key Logic
+document.addEventListener("DOMContentLoaded", function() {
+    const searchIconBtn = document.getElementById("search-icon-btn");
+    const searchModal = document.getElementById("search-modal");
+    const searchCloseBtn = document.getElementById("search-close-btn");
+    const popupSearchInput = document.getElementById("popup-product-search");
+    const desktopInput = document.getElementById("product-search");
+
+    if (searchIconBtn && searchModal) {
+        searchIconBtn.addEventListener("click", function() {
+            searchModal.classList.add("active");
+            if (popupSearchInput) {
+                popupSearchInput.focus();
+            }
+        });
+    }
+
+    if (searchCloseBtn && searchModal) {
+        searchCloseBtn.addEventListener("click", function() {
+            searchModal.classList.remove("active");
+        });
+    }
+
+    if (searchModal) {
+        searchModal.addEventListener("click", function(e) {
+            if (e.target === searchModal) {
+                searchModal.classList.remove("active");
+            }
+        });
+    }
+
+    // পিসি/ট্যাব ইনপুট
+    if (desktopInput) {
+        desktopInput.addEventListener("input", function() {
+            applyCustomFilter(desktopInput.value);
+        });
+
+        desktopInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                let currentSearchVal = desktopInput.value;
+                desktopInput.blur();
+                applyCustomFilter(currentSearchVal);
+            }
+        });
+    }
+
+    // মোবাইল পপআপ ইনপুট
+    if (popupSearchInput) {
+        popupSearchInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                let currentSearchVal = popupSearchInput.value;
+                searchModal.classList.remove("active");
+                popupSearchInput.blur(); 
+                popupSearchInput.value = "";
+                if (desktopInput) desktopInput.value = "";
+                applyCustomFilter(currentSearchVal);
+            }
+        });
+    }
+});
+
+// ক্যাটাগরি মেনুতে ক্লিক করলে নির্দিষ্ট ক্যাটাগরি দেখানোর এবং সার্চ রিসেট করার ফাংশন
+function filterByCategory(categoryName) {
+    const desktopInput = document.getElementById("product-search");
+    const popupSearchInput = document.getElementById("popup-product-search");
+
+    // ইনপুট বক্স ফাকা করে দেওয়া
+    if (desktopInput) desktopInput.value = "";
+    if (popupSearchInput) popupSearchInput.value = "";
+
+    const categorySections = document.querySelectorAll('.product-section-box');
+    let totalVisibleProducts = 0;
+
+    categorySections.forEach(section => {
+        // সেকশনের নাম বা ক্যাটাগরির সাথে মিল আছে কি না চেক করা
+        const sectionTitle = section.querySelector('h2, h3, .section-title');
+        const titleText = sectionTitle ? sectionTitle.innerText.toLowerCase() : "";
+        const productCards = section.querySelectorAll('.product-card');
+
+        // যদি ক্যাটাগরির নাম মিলে যায়
+        if (titleText.includes(categoryName.toLowerCase())) {
+            section.style.display = "block";
+            productCards.forEach(card => {
+                card.style.display = "";
+                totalVisibleProducts++;
+            });
+        } else {
+            // মিল না থাকলে সাময়িকভাবে লুকিয়ে রাখা (বা চাইলে আগের মতো পুরো সেকশন হাইড করা)
+            section.style.display = "none";
+        }
+    });
+
+    // "কোনো পণ্য পাওয়া যায়নি" মেসেজ লুকিয়ে ফেলা
+    let msgContainer = document.getElementById('no-product-msg');
+    if (msgContainer) {
+        msgContainer.style.display = "none";
+    }
+
+    // মোবাইল সাইড মেনু বা ড্রপডাউন খোলা থাকলে বন্ধ করে দেওয়া
+    const mobileCatMenu = document.getElementById('mobile-cat-dropdown');
+    if (mobileCatMenu) mobileCatMenu.classList.remove('open');
+    if (typeof toggleMobileSideMenu === 'function') {
+        const sideMenu = document.getElementById('side-menu');
+        if (sideMenu && sideMenu.classList.contains('active')) {
+            toggleMobileSideMenu();
+        }
+    }
+}
+
+document.addEventListener('click', function(e) {
+    const cartModal = document.getElementById('cart-drawer');
+    const drawerContent = document.querySelector('.cart-drawer-content');
+
+    // যদি মোডাল খোলা থাকে
+    if (cartModal && cartModal.classList.contains('open')) {
+        // যদি ক্লিকটি সরাসরি মোডালের বাইরের অংশে (অর্থাৎ কালো ওভারলে বা ব্যাকগ্রাউন্ডে) হয়, কিন্তু সাদা কন্টেন্টের ভেতরে না হয়
+        if (e.target === cartModal) {
+            cartModal.classList.remove('open');
+        }
+    }
+});
+    </script>
+</body>
+</html>
